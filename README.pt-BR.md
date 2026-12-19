@@ -290,8 +290,8 @@ Faça uma vez. Os passos 1 e 2a já foram feitos.
 3. **Configurar o Cloudflare Workers.** A configuração é o `wrangler.jsonc` (arquivos estáticos de `dist/`, sem script de Worker; caminhos desconhecidos recebem o `404.html`). O `wrangler` é dependência de desenvolvimento.
    - No painel da Cloudflare, crie um token de API a partir do modelo "Edit Cloudflare Workers" e anote o ID da conta (visão geral de Workers & Pages).
    - Salve os dois como os secrets `CLOUDFLARE_API_TOKEN` e `CLOUDFLARE_ACCOUNT_ID` do repositório.
-   - Defina a **variável** `SITE_URL` do repositório com o endereço do site: `https://cloche-website.<seu-subdominio>.workers.dev` no começo, o domínio próprio depois. Ela liga o feed RSS, o sitemap e as URLs canônicas.
-   - Domínio próprio se adiciona no painel (Worker → Settings → Domains & Routes); para um domínio raiz, a zona precisa estar na Cloudflare. Atualize o `SITE_URL` quando ele mudar.
+   - Defina a **variável** `SITE_URL` do repositório como `https://clocheproject.com`. Ela liga o feed RSS, o sitemap e as URLs canônicas.
+   - O domínio é `clocheproject.com`, registrado na Squarespace com o DNS na Cloudflare (nameservers trocados em 19/12/2026). O `wrangler.jsonc` lista o domínio raiz e o `www` como Custom Domains, então o `wrangler deploy` cria os registros DNS e os certificados deles; nenhum dos dois pode ter registro DNS próprio nessa hora (apague antes na aba DNS da Cloudflare). O endereço `workers.dev` fica desligado.
    - Conferir localmente (no `cloche-web-dev`): `npm run build && npx wrangler dev` serve o build na porta 8787 como a Cloudflare serve; `npx wrangler deploy --dry-run` confere a configuração sem conta.
 
 4. **Rodar o workflow** (Actions → build → Run workflow, ou push na `main`). Ele publica o site e a imagem `ghcr.io/cloche-project/cloche-website`.
