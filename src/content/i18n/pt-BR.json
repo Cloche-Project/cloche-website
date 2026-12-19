@@ -65,5 +65,17 @@
   "starlightBlog.sidebar.authors": "Autores",
   "starlightBlog.sidebar.rss": "RSS",
   "starlightBlog.tags.count_one": "{{count}} post com a tag “{{tag}}”",
-  "starlightBlog.tags.count_other": "{{count}} posts com a tag “{{tag}}”"
+  "starlightBlog.tags.count_other": "{{count}} posts com a tag “{{tag}}”",
+  "cloche.release.kicker": "Nova versão",
+  "cloche.release.lead": "A geração Fedora 45 do Cloche. As imagens base, GNOME e Plasma agora são construídas sobre o Fedora 45. Quem segue a tag latest passa para ela com uma atualização normal.",
+  "cloche.release.upgrade": "Ir da 44 para a 45",
+  "cloche.release.status": "Status das imagens",
+  "cloche.release.tile.base": "Base",
+  "cloche.release.tile.gnome": "Desktop GNOME",
+  "cloche.release.tile.plasma": "Desktop KDE",
+  "cloche.release.tile.kernel": "Kernel",
+  "cloche.release.note.xe": "O Cloche Xe 45 “Steamroller” acompanha, sobre o Bazzite 45, incluindo as imagens do Steam Deck.",
+  "cloche.release.note.display": "Monitores novos usam por padrão a faixa RGB completa, com cor sRGB no Plasma.",
+  "cloche.release.note.airplay": "O receptor AirPlay agora inicia junto com a sessão gráfica, o que corrige um travamento no login do Plasma.",
+  "cloche.status.version": "Versão publicada"
 }

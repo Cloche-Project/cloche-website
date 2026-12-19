@@ -38,8 +38,45 @@ async function latestRun(repo) {
 	}
 }
 
+// The version of the image published as :latest, read from the registry (anonymous pull token, the
+// images are public). This is what a machine following :latest gets, which can trail the recipe on
+// `main` until the next successful build. Returns null when the registry cannot be read.
+const MANIFEST_TYPES = [
+	'application/vnd.oci.image.index.v1+json',
+	'application/vnd.oci.image.manifest.v1+json',
+	'application/vnd.docker.distribution.manifest.list.v2+json',
+	'application/vnd.docker.distribution.manifest.v2+json',
+].join(', ');
+
+async function publishedVersion(image) {
+	try {
+		const name = `${ORG}/${image}`;
+		const tokenRes = await fetch(`https://ghcr.io/token?scope=repository:${name}:pull`);
+		if (!tokenRes.ok) return null;
+		const auth = { Authorization: `Bearer ${(await tokenRes.json()).token}` };
+		const get = (path, accept) => fetch(`https://ghcr.io/v2/${name}/${path}`, { headers: { ...auth, Accept: accept } });
+
+		let res = await get('manifests/latest', MANIFEST_TYPES);
+		if (!res.ok) return null;
+		let manifest = await res.json();
+		if (manifest.manifests) {
+			const entry = manifest.manifests.find((m) => m.platform?.architecture === 'amd64') ?? manifest.manifests[0];
+			res = await get(`manifests/${entry.digest}`, MANIFEST_TYPES);
+			if (!res.ok) return null;
+			manifest = await res.json();
+		}
+		res = await get(`blobs/${manifest.config.digest}`, 'application/json');
+		if (!res.ok) return null;
+		const labels = (await res.json()).config?.Labels ?? {};
+		return labels['org.opencontainers.image.version'] ?? null;
+	} catch {
+		return null;
+	}
+}
+
 const repos = [...new Set(IMAGES.map((i) => i.repo))];
 const runs = Object.fromEntries(await Promise.all(repos.map(async (r) => [r, await latestRun(r)])));
+const versions = Object.fromEntries(await Promise.all(IMAGES.map(async (i) => [i.image, await publishedVersion(i.image)])));
 
 const OUT = new URL('../src/data/status.json', import.meta.url);
 if (!Object.values(runs).some(Boolean) && existsSync(OUT)) {
@@ -54,10 +91,14 @@ const data = {
 		repo,
 		pull: `ghcr.io/${ORG}/${image}:latest`,
 		packageUrl: `https://github.com/orgs/${ORG}/packages/container/package/${image}`,
+		version: versions[image],
 		run: runs[repo],
 	})),
 };
 
 await mkdir(new URL('../src/data/', import.meta.url), { recursive: true });
 await writeFile(new URL('../src/data/status.json', import.meta.url), JSON.stringify(data, null, 2) + '\n');
-console.log(`status.json written (${data.images.length} images, ${Object.values(runs).filter(Boolean).length}/${repos.length} repos reachable)`);
+console.log(
+	`status.json written (${data.images.length} images, ${Object.values(runs).filter(Boolean).length}/${repos.length} repos reachable, ` +
+		`${Object.values(versions).filter(Boolean).length}/${data.images.length} published versions read)`,
+);

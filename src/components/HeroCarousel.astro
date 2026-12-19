@@ -1,16 +1,18 @@
 ---
 import logo from '../assets/logo.svg';
 import { localePath } from '../i18n';
+import { RELEASES, RELEASE_IDS } from '../data/releases';
 
 const t = Astro.locals.t;
 
-// The image names follow the os-release pretty names (Cloche, Cloche PRO) and are not translated.
+// The image names follow the os-release pretty names (Cloche, Cloche PRO) and are not translated,
+// and neither are the release codenames (src/data/releases.ts).
 // Every other string comes from src/content/i18n/*.json.
-const NAMES = { cloche: 'Cloche', pro: 'Cloche PRO', xe: 'Cloche Xe' };
-const slides = ['cloche', 'pro', 'xe'].map((id) => ({
+const slides = RELEASE_IDS.map((id) => ({
 	id,
-	eyebrow: id === 'pro' ? 'bootc' : 'rpm-ostree',
-	title: NAMES[id],
+	release: `${RELEASES[id].version} · ${RELEASES[id].codename}`,
+	eyebrow: RELEASES[id].tech,
+	title: RELEASES[id].name,
 	lead: t(`cloche.hero.${id}.lead`),
 	primary: { label: t(`cloche.hero.${id}.primary`), href: localePath(Astro, '/download/') },
 	secondary: { label: t(`cloche.hero.${id}.secondary`), href: localePath(Astro, id === 'pro' ? '/status/' : '/docs/variants/') },
@@ -30,7 +32,10 @@ const slides = ['cloche', 'pro', 'xe'].map((id) => ({
 			>
 				<img class="watermark" src={logo.src} alt="" aria-hidden="true" />
 				<div class="copy">
-					<span class="eyebrow">{s.eyebrow}</span>
+					<p class="chips">
+						<span class="eyebrow release">{s.release}</span>
+						<span class="eyebrow">{s.eyebrow}</span>
+					</p>
 					<h2 class="title">{s.title}</h2>
 					<p class="lead">{s.lead}</p>
 					<div class="actions">
@@ -188,6 +193,17 @@ const slides = ['cloche', 'pro', 'xe'].map((id) => ({
 	}
 
 	.copy { position: relative; z-index: 1; max-width: 38rem; }
+
+	.chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0; }
+
+	.eyebrow.release {
+		font-family: var(--cloche-font-text);
+		font-weight: 600;
+		letter-spacing: 0;
+		border-color: transparent;
+		background: var(--c-blue);
+		color: #fff;
+	}
 
 	.eyebrow {
 		display: inline-block;

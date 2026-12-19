@@ -206,6 +206,8 @@ The site is in **English** (the default, at the root: `/docs/install/`), **Portu
 
 ### Writing blog posts
 
+> **The blog is hidden for now (2026-12-19).** `SHOW_BLOG = false` in `astro.config.mjs` drops the header link and removes `/blog/` from the build, and every post carries `draft: true`, which keeps it out of production builds and of the search index. Posts still show in `npm run dev` and in the Studio. To bring the blog back, set `SHOW_BLOG = true` and remove `draft: true` from the posts.
+
 Posts are Markdown files in `src/content/docs/blog/`. The easiest way to write one is the [Studio](#studio-a-local-editor-for-content) above; the helper below does the same from a terminal (inside the distrobox):
 
 ```bash

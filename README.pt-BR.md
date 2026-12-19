@@ -206,6 +206,8 @@ O site está em **English** (padrão, na raiz: `/docs/install/`), **Português (
 
 ### Escrevendo posts no blog
 
+> **O blog está escondido por enquanto (19/12/2026).** `SHOW_BLOG = false` no `astro.config.mjs` tira o link do cabeçalho e remove `/blog/` do build, e todo post tem `draft: true`, o que o deixa fora dos builds de produção e do índice de busca. Os posts continuam aparecendo no `npm run dev` e no Studio. Para trazer o blog de volta, mude para `SHOW_BLOG = true` e tire o `draft: true` dos posts.
+
 Os posts são arquivos Markdown em `src/content/docs/blog/`. O jeito mais fácil de escrever um é o [Studio](#studio-um-editor-local-de-conteúdo) acima; o helper abaixo faz o mesmo pelo terminal (dentro do distrobox):
 
 ```bash

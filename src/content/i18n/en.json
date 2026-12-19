@@ -45,5 +45,17 @@
   "cloche.status.passing": "passing",
   "cloche.status.failing": "failing",
   "cloche.status.unknown": "unknown",
-  "cloche.status.generated": "Generated {{date}} from the latest run on <code>main</code> of each repository."
+  "cloche.status.generated": "Generated {{date}} from the latest run on <code>main</code> of each repository.",
+  "cloche.release.kicker": "New release",
+  "cloche.release.lead": "The Fedora 45 generation of Cloche. The base, GNOME and Plasma images now build on Fedora 45. Systems that follow the latest tag move over with a normal update.",
+  "cloche.release.upgrade": "Move from 44 to 45",
+  "cloche.release.status": "Image status",
+  "cloche.release.tile.base": "Base",
+  "cloche.release.tile.gnome": "GNOME desktop",
+  "cloche.release.tile.plasma": "KDE desktop",
+  "cloche.release.tile.kernel": "Kernel",
+  "cloche.release.note.xe": "Cloche Xe 45 “Steamroller” follows on Bazzite 45, Steam Deck images included.",
+  "cloche.release.note.display": "New monitors default to the full RGB range, with sRGB colour on Plasma.",
+  "cloche.release.note.airplay": "The AirPlay receiver now starts with the desktop session, which fixes a login hang on Plasma.",
+  "cloche.status.version": "Published version"
 }

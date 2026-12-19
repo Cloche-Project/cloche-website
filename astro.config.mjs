@@ -4,6 +4,7 @@ import starlight from '@astrojs/starlight';
 import starlightBlog from 'starlight-blog';
 import pagePlugin from '@pelagornis/page';
 import { unified } from '@astrojs/markdown-remark';
+import { rm } from 'node:fs/promises';
 
 // The page theme imports Inter from fonts.googleapis.com. Drop remote @imports so the site
 // makes no third-party requests (fonts are self-hosted via @fontsource).
@@ -69,6 +70,28 @@ function localizeTheme() {
 	};
 }
 
+// The blog is hidden for now (2026-12-19): no header link, no /blog/ pages in the build. The posts are
+// marked `draft: true`, which keeps them out of production builds and of the search index; they still
+// show in `npm run dev` and in the studio. To bring the blog back: set this to true and remove
+// `draft: true` from the posts in src/content/docs/**/blog/.
+const SHOW_BLOG = false;
+
+// With every post a draft, the blog plugin still writes its (empty) index, tag and author pages.
+// Remove them before Starlight's search indexing runs, which is why this integration is listed first.
+function hideBlog() {
+	return {
+		name: 'cloche-hide-blog',
+		hooks: {
+			'astro:build:done': async ({ dir, logger }) => {
+				for (const prefix of ['', 'pt-br/', 'es/']) {
+					await rm(new URL(`${prefix}blog/`, dir), { recursive: true, force: true });
+				}
+				logger.info('blog hidden: removed /blog/ from the build');
+			},
+		},
+	};
+}
+
 export default defineConfig({
 	// Set SITE_URL (for example https://cloche.example) to enable the RSS feed, sitemap and canonical URLs.
 	site: process.env.SITE_URL || undefined,
@@ -78,6 +101,7 @@ export default defineConfig({
 		plugins: [localizeTheme()],
 	},
 	integrations: [
+		...(SHOW_BLOG ? [] : [hideBlog()]),
 		starlight({
 			title: 'Cloche',
 			description: 'Immutable, container-native desktop and server images built on Fedora Atomic and bootc.',
@@ -116,7 +140,7 @@ export default defineConfig({
 					navigation: [
 						{ href: '/download/', label: 'cloche.nav.download' },
 						{ href: '/docs/variants/', label: 'cloche.nav.docs' },
-						{ href: '/blog/', label: 'cloche.nav.blog' },
+						...(SHOW_BLOG ? [{ href: '/blog/', label: 'cloche.nav.blog' }] : []),
 						{ href: '/changelog/', label: 'cloche.nav.changelog' },
 						{ href: '/status/', label: 'cloche.nav.status' },
 					],

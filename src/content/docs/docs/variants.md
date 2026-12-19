@@ -7,6 +7,16 @@ sidebar:
 
 Cloche is a family of images. Each one is published to GHCR as `ghcr.io/cloche-project/<image>`.
 
+## Current releases
+
+| Line | Release | Built on |
+|------|---------|----------|
+| Cloche | 45 “Ascent” | Fedora 45 |
+| Cloche Xe | 45 “Steamroller” | Bazzite 45 |
+| Cloche PRO | 10 “Lunar Slate” | CentOS Stream 10 |
+
+## Images
+
 | Image | Deployment | Description |
 |-------|------------|-------------|
 | `cloche` | rpm-ostree | Headless base image. Root of the tree. |
@@ -21,5 +31,7 @@ Cloche is a family of images. Each one is published to GHCR as `ghcr.io/cloche-p
 :::note
 The PRO line uses `bootc` over CentOS Stream while the rest uses `rpm-ostree` over Fedora. The difference is intentional.
 :::
+
+Coming from Cloche 44? See [Moving from Cloche 44 to 45](/docs/install/#moving-from-cloche-44-to-45).
 
 See [Install](/docs/install/) to move an existing system to one of these images, and [Image status](/status/) for the latest build results.

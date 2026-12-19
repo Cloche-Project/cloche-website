@@ -1,13 +1,16 @@
 ---
+import { RELEASES, RELEASE_IDS } from '../data/releases';
+
 const t = Astro.locals.t;
 
 // Swap the disabled button for a real link once an ISO is published for that family.
 // The image names are not translated; the rest comes from src/content/i18n/*.json.
-const NAMES = { cloche: 'Cloche', pro: 'Cloche PRO', xe: 'Cloche Xe' };
-const families = ['cloche', 'pro', 'xe'].map((id) => ({
+const families = RELEASE_IDS.map((id) => ({
 	id,
-	eyebrow: id === 'pro' ? 'bootc' : 'rpm-ostree',
-	title: NAMES[id],
+	eyebrow: RELEASES[id].tech,
+	title: RELEASES[id].name,
+	release: `${RELEASES[id].version} “${RELEASES[id].codename}”`,
+	base: RELEASES[id].base,
 	description: t(`cloche.download.${id}.description`),
 	variants: t(`cloche.download.${id}.variants`),
 }));
@@ -18,6 +21,7 @@ const families = ['cloche', 'pro', 'xe'].map((id) => ({
 		<article class="card" aria-labelledby={`dl-${f.id}`}>
 			<span class="eyebrow">{f.eyebrow}</span>
 			<h2 id={`dl-${f.id}`} class="title">{f.title}</h2>
+			<p class="release">{f.release} <span>· {f.base}</span></p>
 			<p class="desc">{f.description}</p>
 			<p class="variants"><span>{t('cloche.download.variants')}</span> {f.variants}</p>
 			<button type="button" class="soon" disabled>{t('cloche.download.soon')}</button>
@@ -64,6 +68,13 @@ const families = ['cloche', 'pro', 'xe'].map((id) => ({
 		letter-spacing: -0.02em;
 		color: var(--page-text);
 	}
+
+	.release {
+		margin: -0.25rem 0 0;
+		font-weight: 600;
+		color: var(--page-text);
+	}
+	.release span { font-weight: 400; color: var(--page-text-secondary); }
 
 	.desc {
 		margin: 0;

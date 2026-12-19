@@ -49,6 +49,32 @@ rpm-ostree rebase ostree-unverified-registry:ghcr.io/cloche-project/cloche-xe-de
 
 Reboot afterwards, as above.
 
+## Moving from Cloche 44 to 45
+
+Cloche 45 “Ascent” and Cloche Xe 45 “Steamroller” are published under the same image names. A system
+that follows the `:latest` tag receives the new release as a normal update:
+
+```bash
+rpm-ostree upgrade
+systemctl reboot
+```
+
+The previous deployment stays on disk. If something is wrong after the reboot, go back to it:
+
+```bash
+rpm-ostree rollback
+systemctl reboot
+```
+
+To stay on Cloche 44 for now, rebase to the `44` tag of your image. That tag keeps the last 44 build and
+receives no further updates:
+
+```bash
+rpm-ostree rebase ostree-unverified-registry:ghcr.io/cloche-project/cloche-standard-plasma:44
+```
+
+Check which release a system runs with `rpm-ostree status`, or `grep PRETTY_NAME /etc/os-release`.
+
 ## Verify the signature
 
 Each repository ships a `cosign.pub` at its root. Verify an image with:

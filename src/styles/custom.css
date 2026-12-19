@@ -242,3 +242,99 @@ code, kbd, pre, samp {
 :root:root .expressive-code .copy button {
 	border-radius: var(--page-radius-md);
 }
+
+/* ---- Spacing and layout pass (2026-12-19) ---- */
+
+/* The page title sat flush against the first paragraph. */
+:root:root .page-content-panel > h1 {
+	margin-bottom: 1rem;
+	letter-spacing: -0.015em;
+}
+
+/* Pagination: the theme wraps the previous/next links in a tall grey panel. Keep just the two links. */
+:root:root .page-footer-wrapper,
+:root:root .page-footer-container,
+:root:root .page-footer-container > footer {
+	margin: 0;
+	padding: 0 !important;
+	background: none !important;
+	border: 0 !important;
+	box-shadow: none !important;
+}
+:root:root .page-footer-wrapper {
+	margin-top: 2.5rem;
+}
+/* Nothing in the meta row (no edit link, no last-updated date): don't let it add a gap. */
+:root:root .page-footer-container .meta:not(:has(*)) {
+	display: none;
+}
+:root:root .page-footer-container .pagination-links {
+	margin: 0 !important;
+}
+:root:root .page-footer-container .pagination-links a {
+	padding: 1rem 1.25rem !important;
+	border-radius: var(--page-radius-lg) !important;
+	box-shadow: none !important;
+}
+:root:root .page-footer-container .pagination-links .link-title {
+	font-size: 1.125rem !important;
+}
+
+/* A table of contents with a single entry ("Overview") is an empty box. */
+:root:root .page-toc-sticky:not(:has(.right-sidebar-panel li + li, .right-sidebar-panel li li)) {
+	display: none;
+}
+
+/* Image and package names in the first column of a Markdown table break mid-word otherwise. */
+.md-table-wrap table td:first-child > code {
+	white-space: nowrap;
+}
+
+/*
+ * Wide screens: the theme reserves 320px each for the sidebar and the table of contents plus 5rem of
+ * dead margin, which left the text a 520px column at 1360px. Narrow both rails and give the space back.
+ */
+@media (min-width: 1280px) {
+	:root:root {
+		--page-sidebar-width: 272px;
+		--page-toc-width: 256px;
+	}
+
+	:root:root .page-content-wrapper {
+		margin-right: 0;
+	}
+
+	:root:root .page-toc-sidebar {
+		flex: 0 0 var(--page-toc-width);
+		width: var(--page-toc-width);
+	}
+
+	/* The fixed box inside it was wider than its column and touched the text. */
+	:root:root .page-toc-sticky {
+		box-sizing: border-box;
+		width: var(--page-toc-width);
+		padding: 1.25rem;
+	}
+
+	/* No table of contents to show: release its column too, and keep the text at a readable measure. */
+	:root:root .page-toc-sidebar:not(:has(.right-sidebar-panel li + li, .right-sidebar-panel li li)) {
+		display: none !important;
+	}
+
+	:root:root .page-main-container.with-sidebar .page-content-panel {
+		max-width: 52rem;
+	}
+}
+
+/* Sidebar: the top-level links and the group sat at three different distances from each other. */
+:root:root .page-sidebar-container {
+	display: flex;
+	flex-direction: column;
+	gap: 0.25rem;
+}
+:root:root .page-sidebar-container > .page-sidebar-group {
+	margin: 1rem 0;
+}
+:root:root .page-sidebar-container > * {
+	margin-top: 0;
+}

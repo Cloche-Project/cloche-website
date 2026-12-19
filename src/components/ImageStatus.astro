@@ -15,20 +15,24 @@ const stateText = (conclusion: string | undefined) => {
 	return ['passing', 'failing', 'unknown'].includes(key) ? t(`cloche.status.${key}`) : key;
 };
 const fmt = (iso: string) => new Date(iso).toISOString().slice(0, 10);
+// `version` is absent in a status.json written before the field existed, or when the registry was unreachable.
+type Entry = (typeof status.images)[number] & { version?: string | null };
+const images: Entry[] = status.images;
 ---
 
 <div class="md-table-wrap">
 	<table>
 		<thead>
-			<tr><th>{t('cloche.status.image')}</th><th class="build-col">{t('cloche.status.build')}</th></tr>
+			<tr><th>{t('cloche.status.image')}</th><th class="version-col">{t('cloche.status.version')}</th><th class="build-col">{t('cloche.status.build')}</th></tr>
 		</thead>
 		<tbody>
-			{status.images.map((i) => (
+			{images.map((i) => (
 				<tr>
 					<td>
 						<a href={i.packageUrl}><code>{i.image}</code></a>
 						<span class="pull"><code>{i.pull}</code></span>
 					</td>
+					<td class="version-col">{i.version ? <code>{i.version}</code> : <span class="badge unknown">{t('cloche.status.unknown')}</span>}</td>
 					<td class="build-col">
 						{i.run ? (
 							<a href={i.run.url} class={`badge ${state(i.run.conclusion)}`}>
@@ -46,15 +50,17 @@ const fmt = (iso: string) => new Date(iso).toISOString().slice(0, 10);
 <p><small set:html={t('cloche.status.generated', { date: fmt(status.generatedAt) })} /></p>
 
 <style>
-	.md-table-wrap table .build-col { white-space: nowrap; width: 1%; }
+	.md-table-wrap table :is(.build-col, .version-col) { white-space: nowrap; width: 1%; }
 
 	.md-table-wrap .pull {
 		display: block;
-		margin-top: 0.375rem;
+		margin-top: 0.25rem;
 		font-size: var(--sl-text-xs);
 		color: var(--sl-color-gray-3);
 		overflow-wrap: anywhere;
 	}
+	/* The pull reference is a caption under the image name, not a second chip. */
+	.md-table-wrap .pull code { padding: 0; background: none; color: inherit; }
 
 	.md-table-wrap a.badge {
 		font-size: var(--sl-text-sm);
@@ -70,6 +76,6 @@ const fmt = (iso: string) => new Date(iso).toISOString().slice(0, 10);
 	.md-table-wrap .badge.unknown { color: var(--sl-color-gray-3); }
 
 	@media (max-width: 600px) {
-		.md-table-wrap table .build-col { white-space: normal; width: 6.5rem; }
+		.md-table-wrap table :is(.build-col, .version-col) { white-space: normal; width: 6.5rem; }
 	}
 </style>
