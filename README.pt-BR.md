@@ -268,27 +268,23 @@ Os scripts `dev` e `build` rodam com `TZ=UTC`, então um post datado `2026-09-20
 - **Fontes de ícones**: o tema espera `/fonts/refineui-system-icons-*.woff2` na raiz do site, então as cópias ficam em `public/fonts/`. Depois de atualizar o `@pelagornis/page`, renove-as a partir de `node_modules/@refineui/web-icons/dist/fonts/`.
 - **Logo**: `src/assets/logo.svg` (e `public/favicon.svg`) é o símbolo do Cloche, vindo de `rpm-repo/sources/cloche-common/usr/share/icons/breeze/places/cloche-symbolic-current.svg`.
 
-> **Pendente (ainda não feito):** o par de chaves do Cosign. Até ele existir não há `cosign.pub` nem `SIGNING_SECRET`, então a imagem não pode ser assinada, e o workflow do CI é só manual (`workflow_dispatch`) para nada ser construído ou publicado a cada push. O site não está hospedado por enquanto; um homelab vai rodá-lo depois. Para publicar: gere as chaves (passo 2 abaixo) e restaure os gatilhos `push`, `pull_request` e `schedule` em `.github/workflows/build.yml`.
+> **Estado (19/12/2026):** o remoto existe (`Cloche-Project/cloche-website`, público), o `cosign.pub` está commitado e os gatilhos do CI estão ligados. Falta: o secret `SIGNING_SECRET` (passo 2), depois o push, a primeira execução e a visibilidade do pacote (passos 3 e 4). O site ainda não está hospedado; um homelab vai rodá-lo depois.
 
 ## 3. Publicar (primeira vez)
 
-O repositório nasce só local. Faça uma vez:
+Faça uma vez. Os passos 1 e 2a já foram feitos.
 
-1. **Criar o remoto e dar push** (precisa do `gh` autenticado; veja o `CLAUDE.md` do workspace pro distrobox `gh-tools`):
+1. **Criar o remoto e dar push** (feito): `gh repo create cloche-project/cloche-website --public --source . --push`.
 
-   ```bash
-   git add -A && git commit -m "Initial site"
-   gh repo create cloche-project/cloche-website --public --source . --push
-   ```
-
-2. **Gerar o par de chaves Cosign** (sem senha, igual aos outros repos Cloche, então `COSIGN_PASSWORD` fica vazio):
+2. **Gerar o par de chaves Cosign** (feito em 19/12/2026). Sem senha, igual aos outros repos Cloche, então `COSIGN_PASSWORD` fica vazio. O Fedora não empacota o cosign, então use a imagem oficial com o Podman do host (`--user 0` é o seu próprio usuário no Podman rootless, então os arquivos ficam seus):
 
    ```bash
-   distrobox enter gh-tools -- sudo dnf install -y cosign
-   distrobox enter gh-tools -- cosign generate-key-pair   # responda senha vazia
+   podman run --rm --user 0 --security-opt label=disable -v "$PWD:/w" -w /w \
+     -e COSIGN_PASSWORD= ghcr.io/sigstore/cosign/cosign:v3.1.7 generate-key-pair
+   chmod 600 cosign.key
    ```
 
-   - Salve o conteúdo de `cosign.key` como o secret `SIGNING_SECRET` do repositório (Settings → Secrets and variables → Actions).
+   - Salve o conteúdo de `cosign.key` como o secret `SIGNING_SECRET` do repositório (Settings → Secrets and variables → Actions, ou `gh secret set SIGNING_SECRET -R Cloche-Project/cloche-website < cosign.key`). Faça isso **antes** do primeiro push com os gatilhos ligados, senão essa execução falha em "Sign image". Depois guarde a chave num lugar seguro (um gerenciador de senhas) e apague a cópia local.
    - Commite o `cosign.pub`. **Nunca commite o `cosign.key`** (ele está no `.gitignore`).
 
 3. **Rodar o workflow** (Actions → build → Run workflow, ou push na `main`). Ele publica `ghcr.io/cloche-project/cloche-website`.
