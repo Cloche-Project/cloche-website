@@ -1,0 +1,15 @@
+// Cloudflare Workers, static assets only (no Worker script): serves the `astro build` output in dist/.
+// Deploy: `npm run build && npx wrangler deploy` with CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID
+// set; the CI does it on every push to main and daily (.github/workflows/build.yml).
+{
+	"$schema": "./node_modules/wrangler/config-schema.json",
+	"name": "cloche-website",
+	"compatibility_date": "2026-12-19",
+	"assets": {
+		"directory": "./dist",
+		// Unknown paths get dist/404.html with a 404 status, like the Caddyfile's handle_errors.
+		"not_found_handling": "404-page",
+		// Astro writes pages as <path>/index.html: /docs/install serves /docs/install/ (redirect).
+		"html_handling": "auto-trailing-slash"
+	}
+}

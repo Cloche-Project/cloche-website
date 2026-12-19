@@ -268,7 +268,7 @@ The `dev` and `build` scripts run with `TZ=UTC`, so a post dated `2026-09-20` ne
 - **Icon fonts**: the theme expects `/fonts/refineui-system-icons-*.woff2` at the site root, so copies live in `public/fonts/`. After updating `@pelagornis/page`, refresh them from `node_modules/@refineui/web-icons/dist/fonts/`.
 - **Logo**: `src/assets/logo.svg` (also `public/favicon.svg`) is the Cloche mark from `rpm-repo/sources/cloche-common/usr/share/icons/breeze/places/cloche-symbolic-current.svg`.
 
-> **State (2026-12-19):** the remote exists (`Cloche-Project/cloche-website`, public), `cosign.pub` is committed and the CI triggers are on. Still to do: the `SIGNING_SECRET` secret (step 2), then push, the first run and the package visibility (steps 3 and 4). The site is not hosted yet; a homelab will run it later.
+> **State (2026-12-19):** the remote exists (`Cloche-Project/cloche-website`, public), `cosign.pub` is committed and the CI triggers are on. The public site is hosted on Cloudflare Workers (static assets, decided 2026-12-19); the Caddy image stays for self-hosting later. Still to do: the secrets (steps 2 and 3), then push, the first run and the package visibility (steps 4 and 5).
 
 ## 3. Publish (first time)
 
@@ -287,13 +287,24 @@ Do these once. Steps 1 and 2a are already done.
    - Save the contents of `cosign.key` as the repository secret `SIGNING_SECRET` (Settings → Secrets and variables → Actions, or `gh secret set SIGNING_SECRET -R Cloche-Project/cloche-website < cosign.key`). Do it **before** the first push with the triggers on, or that run fails at "Sign image". Then keep the key somewhere safe (a password manager) and delete the local copy.
    - Commit `cosign.pub`. **Never commit `cosign.key`** (it is git-ignored).
 
-3. **Run the workflow** (Actions → build → Run workflow, or push to `main`). It publishes `ghcr.io/cloche-project/cloche-website`.
+3. **Set up Cloudflare Workers.** The config is `wrangler.jsonc` (static assets from `dist/`, no Worker script; unknown paths get `404.html`). `wrangler` is a dev dependency.
+   - In the Cloudflare dashboard, create an API token from the "Edit Cloudflare Workers" template and note the account ID (Workers & Pages overview).
+   - Save them as the repository secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
+   - Set the repository **variable** `SITE_URL` to the site's address: `https://cloche-website.<your-subdomain>.workers.dev` at first, the custom domain later. It turns on the RSS feed, sitemap and canonical URLs.
+   - A custom domain is added in the dashboard (Worker → Settings → Domains & Routes); for a root domain the zone must be on Cloudflare. Update `SITE_URL` when it changes.
+   - Check locally (in `cloche-web-dev`): `npm run build && npx wrangler dev` serves the build on port 8787 like Cloudflare does; `npx wrangler deploy --dry-run` checks the config without an account.
 
-4. **Make the package public** (GitHub → Packages → cloche-website → Package settings → Change visibility), otherwise `podman pull` needs a login.
+4. **Run the workflow** (Actions → build → Run workflow, or push to `main`). It deploys the site and publishes `ghcr.io/cloche-project/cloche-website`.
+
+5. **Make the package public** (GitHub → Packages → cloche-website → Package settings → Change visibility), otherwise `podman pull` needs a login.
 
 ## 4. CI
 
-`.github/workflows/build.yml` runs on push to `main`, pull requests, daily at 07:00 UTC and manually.
+`.github/workflows/build.yml` runs on push to `main`, pull requests, daily at 07:00 UTC and manually. It has two jobs.
+
+**deploy** (the public site): installs the dependencies, runs `npm run build` (status and changelog fetched with the workflow token, `SITE_URL` from the repository variable) and `npx wrangler deploy` with the Cloudflare secrets. On pull requests it builds but does not deploy.
+
+**build** (the self-hosting image):
 
 1. Installs Node and runs `scripts/fetch-status.mjs` with the workflow token.
 2. Builds the image from `Containerfile`. On pull requests it builds but does not push or sign.

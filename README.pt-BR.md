@@ -268,7 +268,7 @@ Os scripts `dev` e `build` rodam com `TZ=UTC`, então um post datado `2026-09-20
 - **Fontes de ícones**: o tema espera `/fonts/refineui-system-icons-*.woff2` na raiz do site, então as cópias ficam em `public/fonts/`. Depois de atualizar o `@pelagornis/page`, renove-as a partir de `node_modules/@refineui/web-icons/dist/fonts/`.
 - **Logo**: `src/assets/logo.svg` (e `public/favicon.svg`) é o símbolo do Cloche, vindo de `rpm-repo/sources/cloche-common/usr/share/icons/breeze/places/cloche-symbolic-current.svg`.
 
-> **Estado (19/12/2026):** o remoto existe (`Cloche-Project/cloche-website`, público), o `cosign.pub` está commitado e os gatilhos do CI estão ligados. Falta: o secret `SIGNING_SECRET` (passo 2), depois o push, a primeira execução e a visibilidade do pacote (passos 3 e 4). O site ainda não está hospedado; um homelab vai rodá-lo depois.
+> **Estado (19/12/2026):** o remoto existe (`Cloche-Project/cloche-website`, público), o `cosign.pub` está commitado e os gatilhos do CI estão ligados. O site público fica no Cloudflare Workers (arquivos estáticos, decidido em 19/12/2026); a imagem com Caddy continua para hospedar por conta própria depois. Falta: os secrets (passos 2 e 3), depois o push, a primeira execução e a visibilidade do pacote (passos 4 e 5).
 
 ## 3. Publicar (primeira vez)
 
@@ -287,13 +287,24 @@ Faça uma vez. Os passos 1 e 2a já foram feitos.
    - Salve o conteúdo de `cosign.key` como o secret `SIGNING_SECRET` do repositório (Settings → Secrets and variables → Actions, ou `gh secret set SIGNING_SECRET -R Cloche-Project/cloche-website < cosign.key`). Faça isso **antes** do primeiro push com os gatilhos ligados, senão essa execução falha em "Sign image". Depois guarde a chave num lugar seguro (um gerenciador de senhas) e apague a cópia local.
    - Commite o `cosign.pub`. **Nunca commite o `cosign.key`** (ele está no `.gitignore`).
 
-3. **Rodar o workflow** (Actions → build → Run workflow, ou push na `main`). Ele publica `ghcr.io/cloche-project/cloche-website`.
+3. **Configurar o Cloudflare Workers.** A configuração é o `wrangler.jsonc` (arquivos estáticos de `dist/`, sem script de Worker; caminhos desconhecidos recebem o `404.html`). O `wrangler` é dependência de desenvolvimento.
+   - No painel da Cloudflare, crie um token de API a partir do modelo "Edit Cloudflare Workers" e anote o ID da conta (visão geral de Workers & Pages).
+   - Salve os dois como os secrets `CLOUDFLARE_API_TOKEN` e `CLOUDFLARE_ACCOUNT_ID` do repositório.
+   - Defina a **variável** `SITE_URL` do repositório com o endereço do site: `https://cloche-website.<seu-subdominio>.workers.dev` no começo, o domínio próprio depois. Ela liga o feed RSS, o sitemap e as URLs canônicas.
+   - Domínio próprio se adiciona no painel (Worker → Settings → Domains & Routes); para um domínio raiz, a zona precisa estar na Cloudflare. Atualize o `SITE_URL` quando ele mudar.
+   - Conferir localmente (no `cloche-web-dev`): `npm run build && npx wrangler dev` serve o build na porta 8787 como a Cloudflare serve; `npx wrangler deploy --dry-run` confere a configuração sem conta.
 
-4. **Tornar o pacote público** (GitHub → Packages → cloche-website → Package settings → Change visibility); senão o `podman pull` exige login.
+4. **Rodar o workflow** (Actions → build → Run workflow, ou push na `main`). Ele publica o site e a imagem `ghcr.io/cloche-project/cloche-website`.
+
+5. **Tornar o pacote público** (GitHub → Packages → cloche-website → Package settings → Change visibility); senão o `podman pull` exige login.
 
 ## 4. CI
 
-O `.github/workflows/build.yml` roda em push na `main`, pull requests, diariamente às 07:00 UTC e manualmente.
+O `.github/workflows/build.yml` roda em push na `main`, pull requests, diariamente às 07:00 UTC e manualmente. Ele tem dois jobs.
+
+**deploy** (o site público): instala as dependências, roda `npm run build` (status e changelog buscados com o token do workflow, `SITE_URL` da variável do repositório) e `npx wrangler deploy` com os secrets da Cloudflare. Em pull requests só constrói, sem publicar.
+
+**build** (a imagem para hospedar por conta própria):
 
 1. Instala o Node e roda `scripts/fetch-status.mjs` com o token do workflow.
 2. Constrói a imagem a partir do `Containerfile`. Em pull requests só constrói, sem push nem assinatura.

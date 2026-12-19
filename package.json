@@ -26,6 +26,7 @@
   },
   "devDependencies": {
     "vditor": "^4.0.0",
+    "wrangler": "^4.176.0",
     "yaml": "^2.9.1"
   }
 }

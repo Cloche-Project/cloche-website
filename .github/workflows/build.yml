@@ -1,7 +1,9 @@
 name: build
 
-# Signing needs the SIGNING_SECRET repository secret (the contents of cosign.key, see the README,
-# "Publish"); without it every run on main fails at the "Sign image" step.
+# Two jobs: "deploy" puts the site on Cloudflare Workers (the public site), "build" publishes the
+# signed Caddy image to GHCR (to self-host it later). Secrets: SIGNING_SECRET (the contents of
+# cosign.key), CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID; variable: SITE_URL. See the README,
+# "Publish". Pull requests build both and publish neither.
 on:
   workflow_dispatch:
   push:
@@ -73,3 +75,34 @@ jobs:
           COSIGN_PRIVATE_KEY: ${{ secrets.SIGNING_SECRET }}
           COSIGN_PASSWORD: ""
         run: cosign sign --yes --key env://COSIGN_PRIVATE_KEY "${IMAGE}@${{ steps.build.outputs.digest }}"
+
+  deploy:
+    name: Deploy site to Cloudflare Workers
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      # Dev dependencies included: wrangler is one.
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build site
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          SITE_URL: ${{ vars.SITE_URL }}
+        run: npm run build
+
+      - name: Deploy
+        if: github.event_name != 'pull_request'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          WRANGLER_SEND_METRICS: "false"
+        run: npx wrangler deploy
