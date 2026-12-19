@@ -17,6 +17,9 @@ rpm-ostree rebase ostree-unverified-registry:ghcr.io/cloche-project/cloche-stand
 
 # Plasma
 rpm-ostree rebase ostree-unverified-registry:ghcr.io/cloche-project/cloche-standard-plasma:latest
+
+# Cinnamon
+rpm-ostree rebase ostree-unverified-registry:ghcr.io/cloche-project/cloche-standard-cinnamon:latest
 ```
 
 Then reboot to apply the new layers:

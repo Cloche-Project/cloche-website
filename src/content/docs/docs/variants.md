@@ -22,6 +22,7 @@ Cloche is a family of images. Each one is published to GHCR as `ghcr.io/cloche-p
 | `cloche` | rpm-ostree | Headless base image. Root of the tree. |
 | `cloche-standard-gnome` | rpm-ostree | GNOME desktop on top of `cloche`. |
 | `cloche-standard-plasma` | rpm-ostree | KDE Plasma desktop on top of `cloche`. |
+| `cloche-standard-cinnamon` | rpm-ostree | Cinnamon desktop on top of `cloche`, Wayland session by default. New in 45. |
 | `cloche-pro` | bootc | Minimal bootc base on CentOS Stream, used by the PRO workstation images. |
 | `cloche-pro-workstation-gnome` | bootc | PRO workstation with GNOME. |
 | `cloche-pro-workstation-plasma` | bootc | PRO workstation with KDE Plasma. |

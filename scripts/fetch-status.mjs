@@ -7,6 +7,7 @@ const IMAGES = [
 	{ image: 'cloche', repo: 'cloche' },
 	{ image: 'cloche-standard-gnome', repo: 'cloche-standard' },
 	{ image: 'cloche-standard-plasma', repo: 'cloche-standard' },
+	{ image: 'cloche-standard-cinnamon', repo: 'cloche-standard' },
 	{ image: 'cloche-pro', repo: 'cloche-pro' },
 	{ image: 'cloche-pro-workstation-gnome', repo: 'cloche-pro-workstation' },
 	{ image: 'cloche-pro-workstation-plasma', repo: 'cloche-pro-workstation' },

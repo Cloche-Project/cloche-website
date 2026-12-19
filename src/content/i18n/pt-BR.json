@@ -26,7 +26,7 @@
   "cloche.download.variants": "Variantes",
   "cloche.download.soon": "ISO em breve",
   "cloche.download.cloche.description": "Imagens de desktop imutáveis e nativas de contêiner, baseadas no Fedora Atomic. Uma base headless, mais estações de trabalho com GNOME e Plasma.",
-  "cloche.download.cloche.variants": "Base headless, GNOME, Plasma",
+  "cloche.download.cloche.variants": "Base headless, GNOME, Plasma, Cinnamon",
   "cloche.download.pro.description": "Uma imagem bootc mínima sobre o CentOS Stream e as imagens de estação de trabalho construídas em cima dela.",
   "cloche.download.pro.variants": "Base mínima, Workstation GNOME, Workstation Plasma",
   "cloche.download.xe.description": "Imagens focadas em jogos, baseadas no Bazzite, com variantes GNOME e Steam Deck.",
@@ -77,5 +77,6 @@
   "cloche.release.note.xe": "O Cloche Xe 45 “Steamroller” acompanha, sobre o Bazzite 45, incluindo as imagens do Steam Deck.",
   "cloche.release.note.display": "Monitores novos usam por padrão a faixa RGB completa, com cor sRGB no Plasma.",
   "cloche.release.note.airplay": "O receptor AirPlay agora inicia junto com a sessão gráfica, o que corrige um travamento no login do Plasma.",
-  "cloche.status.version": "Versão publicada"
+  "cloche.status.version": "Versão publicada",
+  "cloche.release.note.cinnamon": "Novidade: uma edição Cinnamon, com o visual da Plasma e rodando em Wayland por padrão."
 }
