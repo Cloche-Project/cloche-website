@@ -10,6 +10,7 @@ const t = Astro.locals.t;
 // Every other string comes from src/content/i18n/*.json.
 const slides = RELEASE_IDS.map((id) => ({
 	id,
+	isNew: RELEASES[id].isNew,
 	release: `${RELEASES[id].version} · ${RELEASES[id].codename}`,
 	eyebrow: RELEASES[id].tech,
 	title: RELEASES[id].name,
@@ -33,6 +34,7 @@ const slides = RELEASE_IDS.map((id) => ({
 				<img class="watermark" src={logo.src} alt="" aria-hidden="true" />
 				<div class="copy">
 					<p class="chips">
+						{s.isNew && <span class="eyebrow new">{t('cloche.hero.new')}</span>}
 						<span class="eyebrow release">{s.release}</span>
 						<span class="eyebrow">{s.eyebrow}</span>
 					</p>
@@ -203,6 +205,24 @@ const slides = RELEASE_IDS.map((id) => ({
 		border-color: transparent;
 		background: var(--c-blue);
 		color: #fff;
+	}
+
+	.eyebrow.new {
+		font-family: var(--cloche-font-text);
+		font-weight: 600;
+		letter-spacing: 0;
+		border-color: var(--c-blue);
+		color: var(--c-blue);
+	}
+	.eyebrow.new::before {
+		content: '';
+		display: inline-block;
+		width: 0.5rem;
+		height: 0.5rem;
+		margin-right: 0.4rem;
+		border-radius: 50%;
+		background: currentColor;
+		vertical-align: 0.05rem;
 	}
 
 	.eyebrow {
