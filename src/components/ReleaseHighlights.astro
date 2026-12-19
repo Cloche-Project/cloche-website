@@ -6,13 +6,14 @@ const t = Astro.locals.t;
 const r = RELEASES.cloche;
 
 // Upstream versions in Cloche 45 at release. Product names and numbers are not translated.
+const featured = { value: 'Cinnamon 6.8', label: t('cloche.release.tile.cinnamon'), text: t('cloche.release.cinnamon') };
 const tiles = [
 	{ value: 'Fedora 45', label: t('cloche.release.tile.base') },
 	{ value: 'GNOME 51', label: t('cloche.release.tile.gnome') },
 	{ value: 'Plasma 6.8', label: t('cloche.release.tile.plasma') },
 	{ value: 'Linux 7.3', label: t('cloche.release.tile.kernel') },
 ];
-const notes = ['cinnamon', 'xe', 'display', 'airplay'].map((k) => t(`cloche.release.note.${k}`));
+const notes = ['xe', 'display', 'airplay'].map((k) => t(`cloche.release.note.${k}`));
 ---
 
 <section class="release not-content" aria-labelledby="release-title">
@@ -27,6 +28,11 @@ const notes = ['cinnamon', 'xe', 'display', 'airplay'].map((k) => t(`cloche.rele
 	</div>
 	<div class="detail">
 		<dl class="tiles">
+			<div class="tile featured">
+				<dt>{featured.label} <span class="badge">{t('cloche.release.new')}</span></dt>
+				<dd>{featured.value}</dd>
+				<dd class="text">{featured.text}</dd>
+			</div>
 			{tiles.map((x) => (
 				<div class="tile">
 					<dt>{x.label}</dt>
@@ -68,7 +74,7 @@ const notes = ['cinnamon', 'xe', 'display', 'airplay'].map((k) => t(`cloche.rele
 		border: 0;
 		font-family: var(--cloche-font-display);
 		font-weight: 700;
-		font-size: clamp(1.75rem, 3.5vw, 2.25rem);
+		font-size: clamp(2rem, 4.5vw, 2.75rem);
 		line-height: 1.15;
 		letter-spacing: -0.01em;
 		color: var(--page-text);
@@ -119,6 +125,22 @@ const notes = ['cinnamon', 'xe', 'display', 'airplay'].map((k) => t(`cloche.rele
 		text-transform: uppercase;
 		color: var(--page-text-secondary);
 	}
+	.tile.featured {
+		grid-column: 1 / -1;
+		border-color: color-mix(in srgb, var(--c-blue) 45%, var(--page-border));
+		box-shadow: inset 3px 0 0 var(--c-blue);
+	}
+	.badge {
+		display: inline-block;
+		margin-left: 0.375rem;
+		padding: 0.0625rem 0.5rem;
+		border-radius: 999px;
+		background: #004aff;
+		color: #fff;
+		font-size: 0.6875rem;
+		letter-spacing: 0.04em;
+		vertical-align: 0.0625rem;
+	}
 	.tile dd {
 		margin: 0.25rem 0 0;
 		font-family: var(--cloche-font-display);
@@ -126,6 +148,15 @@ const notes = ['cinnamon', 'xe', 'display', 'airplay'].map((k) => t(`cloche.rele
 		font-size: 1.375rem;
 		line-height: 1.2;
 		color: var(--page-text);
+	}
+
+	.tile dd.text {
+		margin-top: 0.375rem;
+		font-family: inherit;
+		font-weight: 400;
+		font-size: 0.9375rem;
+		line-height: 1.5;
+		color: var(--page-text-secondary);
 	}
 
 	.notes {

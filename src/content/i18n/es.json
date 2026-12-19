@@ -14,7 +14,7 @@
   "cloche.hero.play": "Iniciar la rotación automática de diapositivas",
   "cloche.hero.choose": "Elegir diapositiva",
   "cloche.hero.show": "Mostrar {{title}}",
-  "cloche.hero.cloche.lead": "Imágenes de escritorio inmutables y nativas de contenedores, basadas en Fedora Atomic. Una base sin interfaz gráfica, más estaciones de trabajo con GNOME y Plasma.",
+  "cloche.hero.cloche.lead": "Imágenes de escritorio inmutables y nativas de contenedores, basadas en Fedora Atomic. Una base sin interfaz gráfica, más estaciones de trabajo con GNOME, Plasma y Cinnamon.",
   "cloche.hero.cloche.primary": "Obtener Cloche",
   "cloche.hero.cloche.secondary": "Ver las imágenes",
   "cloche.hero.pro.lead": "Una imagen bootc mínima sobre CentOS Stream y las imágenes de estación de trabajo construidas encima, con GNOME o KDE Plasma.",
@@ -66,8 +66,8 @@
   "starlightBlog.sidebar.rss": "RSS",
   "starlightBlog.tags.count_one": "{{count}} publicación con la etiqueta “{{tag}}”",
   "starlightBlog.tags.count_other": "{{count}} publicaciones con la etiqueta “{{tag}}”",
-  "cloche.release.kicker": "Nueva versión",
-  "cloche.release.lead": "La generación Fedora 45 de Cloche. Las imágenes base, GNOME y Plasma ahora se construyen sobre Fedora 45. Los sistemas que siguen la etiqueta latest pasan a ella con una actualización normal.",
+  "cloche.release.kicker": "Ya disponible",
+  "cloche.release.lead": "La generación Fedora 45 de Cloche. Las imágenes base, GNOME y Plasma pasan a Fedora 45, y Cinnamon se suma como edición nueva. Los sistemas que siguen la etiqueta latest pasan a ella con una actualización normal.",
   "cloche.release.upgrade": "Pasar de la 44 a la 45",
   "cloche.release.status": "Estado de las imágenes",
   "cloche.release.tile.base": "Base",
@@ -78,5 +78,7 @@
   "cloche.release.note.display": "Los monitores nuevos usan por defecto el rango RGB completo, con color sRGB en Plasma.",
   "cloche.release.note.airplay": "El receptor AirPlay ahora se inicia con la sesión gráfica, lo que corrige un bloqueo al iniciar sesión en Plasma.",
   "cloche.status.version": "Versión publicada",
-  "cloche.release.note.cinnamon": "Novedad: una edición Cinnamon, con el aspecto de la de Plasma y en Wayland por defecto."
+  "cloche.release.new": "Nuevo",
+  "cloche.release.tile.cinnamon": "Escritorio Cinnamon",
+  "cloche.release.cinnamon": "Una edición nueva, con el aspecto de la de Plasma y sesión Wayland por defecto."
 }

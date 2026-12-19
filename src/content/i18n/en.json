@@ -14,7 +14,7 @@
   "cloche.hero.play": "Start automatic slide rotation",
   "cloche.hero.choose": "Choose slide",
   "cloche.hero.show": "Show {{title}}",
-  "cloche.hero.cloche.lead": "Immutable, container-native desktop images built on Fedora Atomic. A headless base, plus GNOME and Plasma workstations.",
+  "cloche.hero.cloche.lead": "Immutable, container-native desktop images built on Fedora Atomic. A headless base, plus GNOME, Plasma and Cinnamon workstations.",
   "cloche.hero.cloche.primary": "Get Cloche",
   "cloche.hero.cloche.secondary": "Browse images",
   "cloche.hero.pro.lead": "A minimal bootc image on CentOS Stream, and the workstation images built on top of it, with GNOME or KDE Plasma.",
@@ -46,8 +46,8 @@
   "cloche.status.failing": "failing",
   "cloche.status.unknown": "unknown",
   "cloche.status.generated": "Generated {{date}} from the latest run on <code>main</code> of each repository.",
-  "cloche.release.kicker": "New release",
-  "cloche.release.lead": "The Fedora 45 generation of Cloche. The base, GNOME and Plasma images now build on Fedora 45. Systems that follow the latest tag move over with a normal update.",
+  "cloche.release.kicker": "Out now",
+  "cloche.release.lead": "The Fedora 45 generation of Cloche. The base, GNOME and Plasma images move to Fedora 45, and Cinnamon joins them as a new edition. Systems that follow the latest tag move over with a normal update.",
   "cloche.release.upgrade": "Move from 44 to 45",
   "cloche.release.status": "Image status",
   "cloche.release.tile.base": "Base",
@@ -58,5 +58,7 @@
   "cloche.release.note.display": "New monitors default to the full RGB range, with sRGB colour on Plasma.",
   "cloche.release.note.airplay": "The AirPlay receiver now starts with the desktop session, which fixes a login hang on Plasma.",
   "cloche.status.version": "Published version",
-  "cloche.release.note.cinnamon": "New: a Cinnamon edition, styled like the Plasma one and running on Wayland by default."
+  "cloche.release.new": "New",
+  "cloche.release.tile.cinnamon": "Cinnamon desktop",
+  "cloche.release.cinnamon": "A new edition, styled like the Plasma one, with a Wayland session by default."
 }
